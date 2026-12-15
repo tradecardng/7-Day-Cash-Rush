@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TradeCard – Christmas Cash Rush</title>
+<meta name="description" content="Trade gift cards on TradeCard from 16 to 22 Dec and earn up to ₦100,000 cash.">
+<meta name="theme-color" content="#0B1F4D">
+<script>
+  // iOS detection runs first so the top spacing is right before the page paints.
+  // ?platform=ios forces it (testing, or if the app adds it to the link); ?safetop=NN overrides the top gap in px.
+  (function(){
+    var ua = navigator.userAgent || '', q = location.search, d = document.documentElement;
+    if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) || /[?&]platform=ios\b/i.test(q)) d.classList.add('ios');
+    var m = q.match(/[?&]safetop=(\d{1,3})\b/); if (m) d.style.setProperty('--safe-min', m[1] + 'px');
+  })();
+</script>
+<!-- ===== Google Analytics 4 (TradeCard) ===== -->
+<script>
+  var GA_ID = 'G-1N7E43J2MK';
+  var CAMPAIGN_PAGE = 'tc_cash_rush_xmas';
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  (function(){
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    var debug = /[?&]debug=1/.test(location.search);
+    gtag('js', new Date());
+    gtag('set', { campaign_page: CAMPAIGN_PAGE });
+    gtag('config', GA_ID, debug ? { debug_mode: true } : {});
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500..900&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --navy:#0B1F4D; --navy2:#06122E; --blue:#3785FA; --lime:#CCFF00; --lime-d:#8fb300;
+  --red:#E5383B; --red-d:#9e1622; --gold:#FFC94A; --green:#1F8A4C;
+  --ink:#0B1F4D; --body:#41506f; --line:#0B1F4D; --paper:#F5F8FF; --soft:#E9F0FF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;font-size:15px;overflow-x:hidden}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px}
+b,strong{font-weight:800}
+section{padding:34px 0;scroll-margin-top:16px}
+h2{font-size:25px;line-height:1.2;font-weight:900;letter-spacing:-.02em;margin:10px 0 8px}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--navy);color:var(--lime);padding:5px 11px;border-radius:999px}
+p.lead{color:var(--body)}
+.card{background:#fff;border:2.5px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--line)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;padding:44px 0 34px;background:radial-gradient(130% 120% at 75% 0%,#17357a 0%,#0B1F4D 48%,#06122E 100%)}
+.lights{position:absolute;left:0;right:0;top:0;height:40px;pointer-events:none}
+.snowfall{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snowfall i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx,20px),110vh,0)}}
+@media (prefers-reduced-motion:reduce){.snowfall i{animation:none;display:none}}
+.hero .tag{position:relative;display:inline-flex;align-items:center;gap:7px;background:var(--red);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;box-shadow:0 0 0 2px rgba(255,255,255,.2) inset}
+.hero h1{position:relative;padding-right:78px;font-size:21px;font-weight:800;margin-top:14px;line-height:1.25}
+.hero .big{display:block;font-size:56px;font-weight:900;letter-spacing:-.045em;color:var(--lime);line-height:1;margin:4px -78px 2px 0}
+.hero .sub{position:relative;color:#cdd8f5;font-size:15px;margin-top:6px;max-width:330px}
+.hero .tree{position:absolute;right:12px;top:52px;width:76px;opacity:.95}
+.count{position:relative;margin-top:20px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);border-radius:16px;padding:12px 14px}
+.count .lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#cdd8f5}
+.count .t{display:flex;gap:8px;margin-top:8px}
+.count .t div{flex:1;background:#fff;color:var(--navy);border-radius:10px;text-align:center;padding:6px 0;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.count .t b{display:block;font-size:22px;font-weight:900;line-height:1.1}
+.count .t span{font-size:10.5px;font-weight:700;color:#667;text-transform:uppercase;letter-spacing:.05em}
+.count .ended{font-size:16px;font-weight:800;margin-top:6px}
+.dates{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dates span{font-size:12.5px;font-weight:700;background:rgba(255,255,255,.1);border-radius:999px;padding:5px 10px}
+
+/* ---------- tiers ---------- */
+.ladder{display:grid;gap:9px;margin-top:16px}
+.tier{display:flex;align-items:center;gap:12px;padding:11px 14px}
+.tier .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;border:2px solid var(--line)}
+.tier .nm{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
+.tier .tr{font-size:15.5px;font-weight:800}
+.tier .bonus{margin-left:auto;text-align:right}
+.tier .bonus b{display:block;font-size:20px;font-weight:900;letter-spacing:-.02em;color:var(--green)}
+.tier .bonus small{font-size:11px;color:var(--body);font-weight:600}
+.tier.top{background:var(--lime)}
+.tier.top .n{background:var(--navy);color:var(--lime)}
+.tier.top .bonus b{color:var(--navy);font-size:23px}
+.tier.top .nm{color:var(--navy)}
+.note{font-size:13.5px;color:var(--body);margin-top:12px;background:var(--soft);border-radius:12px;padding:10px 12px}
+
+/* ---------- steps ---------- */
+.steps{display:grid;gap:10px;margin-top:16px;counter-reset:s}
+.steps .card{display:flex;gap:12px;padding:13px 14px;align-items:flex-start}
+.steps .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--blue);border:2px solid var(--line);display:grid;place-items:center}
+.steps .ic svg{width:22px;height:22px}
+.steps b{display:block;font-size:15.5px}
+.steps p{font-size:14px;color:var(--body)}
+
+
+
+
+
+
+
+
+/* ---------- faq / terms ---------- */
+.faq{display:grid;gap:10px;margin-top:16px}
+.faq details{background:#fff;border:2.5px solid var(--line);border-radius:14px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:14px 44px 14px 14px;font-weight:800;font-size:15px;position:relative;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--lime);border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:16px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq .a{padding:0 14px 14px;color:var(--body);font-size:14px}
+.terms{margin-top:14px;font-size:13px;color:var(--body)}
+.terms ol{margin-left:18px;display:grid;gap:6px}
+.final{background:var(--navy);color:#fff;border-radius:20px;padding:20px;margin-top:26px;position:relative;overflow:hidden}
+.final b{font-size:20px;display:block}
+.final p{color:#cdd8f5;font-size:14px;margin-top:4px}
+.safe{display:flex;gap:10px;margin-top:12px;font-size:13px;color:var(--body);background:var(--soft);border-radius:12px;padding:11px 13px}
+footer{text-align:center;font-size:12px;color:#8592ad;padding:18px 0 44px}
+
+/* ---------- iOS safe area (Dynamic Island / notch) ---------- */
+:root{--safe-min:59px}
+.ios{--st:max(env(safe-area-inset-top,0px),var(--safe-min))}
+.ios .hero{padding-top:calc(var(--st) + 18px)}
+.ios .lights{top:calc(var(--st) - 6px)}
+.ios body:before{content:"";position:fixed;left:0;right:0;top:0;height:var(--st);background:var(--navy);z-index:35}
+.ios section{scroll-margin-top:calc(var(--st) + 12px)}
+.ios .hero .tree{top:calc(var(--st) + 30px)}
+/* ---------- iOS back / close button ---------- */
+.back{position:fixed;left:12px;top:calc(var(--st,0px) + 7px);z-index:40;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--lime);border:1.5px solid rgba(204,255,0,.6);display:none;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent}
+.has-back .back{display:grid}
+.has-back .hero{padding-top:calc(var(--st,0px) + 58px)}
+@media (max-width:350px){ .tier{gap:9px;padding:10px 11px} .tier .tr{font-size:14px} .tier .bonus b{font-size:17px} .tier.top .bonus b{font-size:19px} .tier .n{width:30px;height:30px;font-size:13px} .hero .big{font-size:48px} .hero .tree{width:72px} h2{font-size:23px} .count .t b{font-size:19px} }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero" data-section="hero">
+  <svg class="lights" width="100%" height="40" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 4 Q33 20 66 4 T133 4 T200 4 T266 4 T333 4 T400 4" stroke="#24345a" stroke-width="2" fill="none"/>
+    <g><ellipse cx="33" cy="17" rx="4" ry="6" fill="#FF4D4F"/><ellipse cx="100" cy="17" rx="4" ry="6" fill="#FFC94A"/><ellipse cx="166" cy="17" rx="4" ry="6" fill="#CCFF00"/><ellipse cx="233" cy="17" rx="4" ry="6" fill="#5AB0FF"/><ellipse cx="300" cy="17" rx="4" ry="6" fill="#FF4D4F"/><ellipse cx="366" cy="17" rx="4" ry="6" fill="#FFC94A"/></g>
+  </svg>
+  <div class="snowfall" id="snow" aria-hidden="true"></div>
+  <svg class="tree" viewBox="0 0 74 100" aria-hidden="true">
+    <polygon points="37,4 39.6,10 46,10.4 41,14.4 42.8,20.6 37,17 31.2,20.6 33,14.4 28,10.4 34.4,10" fill="#FFC94A"/>
+    <path d="M37 16 L54 40 H46 L62 62 H52 L70 86 H4 L22 62 H12 L28 40 H20 Z" fill="#1F8A4C"/>
+    <path d="M37 16 L54 40 H46 L62 62 H52 L70 86 H37 Z" fill="#000" opacity=".12"/>
+    <rect x="31" y="86" width="12" height="11" rx="2" fill="#7a4a2a"/>
+    <circle cx="30" cy="44" r="3.4" fill="#E5383B"/><circle cx="45" cy="52" r="3.4" fill="#FFC94A"/><circle cx="26" cy="70" r="3.4" fill="#CCFF00"/><circle cx="48" cy="74" r="3.4" fill="#E5383B"/><circle cx="37" cy="60" r="3" fill="#5AB0FF"/>
+  </svg>
+  <div class="wrap">
+    <span class="tag">❄ Christmas Cash Rush</span>
+    <h1>Trade gift cards this week and earn up to <span class="big">₦100,000</span> cash on top</h1>
+    <p class="sub">The more you trade from 16 to 22 Dec, the bigger your cash bonus. No sign-up needed.</p>
+    <div class="count" id="count" aria-live="polite">
+      <div class="lab" id="countLab">Ends in</div>
+      <div class="t" id="countT"><div><b id="cd">0</b><span>days</span></div><div><b id="ch">0</b><span>hrs</span></div><div><b id="cm">0</b><span>mins</span></div><div><b id="cs">0</b><span>secs</span></div></div>
+    </div>
+    <div class="dates"><span>Wed 16 Dec 00:00</span><span>→</span><span>Tue 22 Dec 23:59 WAT</span></div>
+  </div>
+</header>
+
+<main>
+<!-- ================= LEVELS ================= -->
+<section id="levels" data-section="levels">
+  <div class="wrap">
+    <span class="kicker">6 cash levels</span>
+    <h2>Your weekly total decides your bonus</h2>
+    <p class="lead">Add up all your settled trades from 16 to 22 Dec. Reach a level and earn its cash bonus.</p>
+    <div class="ladder">
+      <div class="card tier"><span class="n">1</span><div><div class="nm">Starter</div><div class="tr">Trade ₦500,000</div></div><div class="bonus"><b>₦1,000</b><small>cash bonus</small></div></div>
+      <div class="card tier"><span class="n">2</span><div><div class="nm">Hustler</div><div class="tr">Trade ₦1,000,000</div></div><div class="bonus"><b>₦2,000</b><small>cash bonus</small></div></div>
+      <div class="card tier"><span class="n">3</span><div><div class="nm">Baller</div><div class="tr">Trade ₦2,000,000</div></div><div class="bonus"><b>₦5,000</b><small>cash bonus</small></div></div>
+      <div class="card tier"><span class="n">4</span><div><div class="nm">Boss</div><div class="tr">Trade ₦4,000,000</div></div><div class="bonus"><b>₦12,000</b><small>cash bonus</small></div></div>
+      <div class="card tier"><span class="n">5</span><div><div class="nm">Big Boss</div><div class="tr">Trade ₦8,000,000</div></div><div class="bonus"><b>₦30,000</b><small>cash bonus</small></div></div>
+      <div class="card tier top"><span class="n">6</span><div><div class="nm">Legend</div><div class="tr">Trade ₦15,000,000</div></div><div class="bonus"><b>₦100,000</b><small>cash bonus</small></div></div>
+    </div>
+    <p class="note">You get the bonus for your <b>highest level only</b>. Bonuses do not add up across levels.</p>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how" data-section="how" style="padding-top:6px">
+  <div class="wrap">
+    <span class="kicker">How it works</span>
+    <h2>3 simple steps</h2>
+    <div class="steps">
+      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div><b>Sell any gift card</b><p>Apple, Steam, Razer and more. Every card and currency counts.</p></div></div>
+      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><div><b>Grow your weekly total</b><p>Settled trades from Wed 16 Dec 00:00 to Tue 22 Dec 23:59 WAT add up.</p></div></div>
+      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg></span><div><b>Get your cash bonus</b><p>Credited to your TradeCard wallet by Thu 24 Dec, just in time for Christmas.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" data-section="faq" style="padding-top:6px">
+  <div class="wrap">
+    <span class="kicker">FAQ</span>
+    <h2>Questions</h2>
+    <div class="faq">
+      <details data-faq="how_to_join"><summary>Do I need to sign up?</summary><div class="a">No. Every TradeCard user takes part automatically. Just trade between 16 and 22 Dec.</div></details>
+      <details data-faq="what_counts"><summary>Which trades count?</summary><div class="a">Settled trades of any gift card, in any currency, counted at their final naira payout. Rejected and disputed orders do not count.</div></details>
+      <details data-faq="highest_only"><summary>Do bonuses add up across levels?</summary><div class="a">No. You get the bonus for the highest level you reach. For example, ₦4.2M earns the Boss bonus of ₦12,000.</div></details>
+      <details data-faq="check_total"><summary>How do I know my weekly total?</summary><div class="a">Add up your settled trades from Wed 16 Dec in your order history. For your exact total, ask TradeCard Support in the app.</div></details>
+      <details data-faq="when_paid"><summary>When will I get my bonus?</summary><div class="a">Bonuses are credited to your TradeCard wallet by Thu 24 Dec. The bonus stays in your wallet for 10 days. Higher levels go through a quick security check first.</div></details>
+      <details data-faq="cashout_levels"><summary>What about weekly Cashout Levels?</summary><div class="a">Cashout Levels take a break from 16 to 22 Dec while Cash Rush runs. They return after the campaign.</div></details>
+      <details data-faq="multiple_accounts"><summary>Can I use more than one account?</summary><div class="a">No. Each person can earn one bonus. Duplicate or linked accounts are excluded.</div></details>
+    </div>
+    <div class="terms" id="terms" data-section="terms">
+      <h2 style="font-size:18px;margin-top:22px">Terms &amp; conditions</h2>
+      <ol>
+        <li>Campaign period: Wed 16 Dec 2026, 00:00 to Tue 22 Dec 2026, 23:59 West Africa Time (WAT).</li>
+        <li>Only settled trades in the campaign period count, at their final payout in naira. Rejected and disputed orders are excluded.</li>
+        <li>One cash bonus per user, for the highest level reached. Bonuses do not add up across levels.</li>
+        <li>Bonuses are credited to the TradeCard wallet by Thu 24 Dec 2026 and are valid for 10 days.</li>
+        <li>Duplicate, linked or fraudulent accounts are excluded. Qualifiers for Boss, Big Boss and Legend are reviewed before payout, and suspicious activity may be held.</li>
+        <li>HVC Cashout Levels are paused during the campaign period.</li>
+        <li>TradeCard may change or end the campaign if needed, and its decision on eligibility is final.</li>
+      </ol>
+    </div>
+    <div class="final">
+      <b>Your Christmas cash is waiting 🎄</b>
+      <p>Every gift card you sell this week moves you closer to the next bonus.</p>
+    </div>
+    <div class="safe"><span>🔒</span><span>TradeCard staff will never ask for your password, PIN or verification codes.</span></div>
+  </div>
+</section>
+</main>
+<footer>TradeCard · Christmas Cash Rush · T&amp;Cs apply</footer>
+
+<button class="back" id="backBtn" aria-label="Back to app">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  function track(name, params){ try{ gtag('event', name, Object.assign({ campaign_page: CAMPAIGN_PAGE }, params || {})); }catch(e){} }
+
+  /* ---------- snowfall (light: 26 flakes) ---------- */
+  var snow = document.getElementById('snow');
+  for (var i = 0; i < 26; i++){
+    var f = document.createElement('i'), s = 2 + Math.random()*4;
+    f.style.cssText = 'left:' + (Math.random()*100) + '%;width:' + s + 'px;height:' + s + 'px;opacity:' + (.4+Math.random()*.5) +
+      ';animation-duration:' + (7+Math.random()*8) + 's;animation-delay:-' + (Math.random()*12) + 's;--dx:' + (Math.random()*60-30) + 'px';
+    snow.appendChild(f);
+  }
+
+  /* ---------- countdown (WAT = UTC+1) ---------- */
+  var START = Date.parse('2026-12-15T23:00:00Z'), END = Date.parse('2026-12-22T22:59:59Z');
+  var lab = document.getElementById('countLab'), box = document.getElementById('countT');
+  var state = '';
+  function tick(){
+    var now = Date.now(), target, st;
+    if (now < START){ target = START; st = 'before'; lab.textContent = 'Starts in'; }
+    else if (now <= END){ target = END; st = 'live'; lab.textContent = 'Ends in'; }
+    else { st = 'ended'; }
+    if (st !== state){ state = st; document.documentElement.setAttribute('data-state', st); }
+    if (st === 'ended'){ lab.textContent = 'Campaign ended'; box.innerHTML = '<div class="ended" style="background:none;color:#fff;box-shadow:none;text-align:left">Thanks for trading! Bonuses are credited by Thu 24 Dec.</div>'; return; }
+    var d = Math.max(0, Math.floor((target - now)/1000));
+    document.getElementById('cd').textContent = Math.floor(d/86400);
+    document.getElementById('ch').textContent = Math.floor(d%86400/3600);
+    document.getElementById('cm').textContent = Math.floor(d%3600/60);
+    document.getElementById('cs').textContent = d%60;
+    setTimeout(tick, 1000);
+  }
+  tick();
+
+  /* ---------- close the in-app browser (iOS handler already used by the app: messageHandlers.close) ---------- */
+  var CLOSE_HANDLER = 'close';
+  var isIOS = document.documentElement.classList.contains('ios');
+  function closeMethod(){
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[CLOSE_HANDLER]) return 'ios_handler';
+    if (history.length > 1) return 'history_back';
+    return null;
+  }
+  function closeWebView(from){
+    var m = closeMethod();
+    track('back_tap', { close_method: m || 'none' });
+    setTimeout(function(){
+      if (m === 'ios_handler') window.webkit.messageHandlers[CLOSE_HANDLER].postMessage({});
+      else if (m === 'history_back') history.back();
+    }, 150);
+  }
+  if ((isIOS && closeMethod()) || /[?&]showback=1\b/.test(location.search)){
+    document.documentElement.classList.add('has-back');
+    document.getElementById('backBtn').addEventListener('click', function(){ closeWebView('back'); });
+  }
+
+  /* ---------- FAQ ---------- */
+  document.querySelectorAll('[data-faq]').forEach(function(d){
+    d.addEventListener('toggle', function(){ if (d.open) track('faq_open', { faq_id: d.dataset.faq }); });
+  });
+
+  /* ---------- section views, scroll depth ---------- */
+  if ('IntersectionObserver' in window){
+    var seen = {};
+    var so = new IntersectionObserver(function(es){ es.forEach(function(e){ var id = e.target.dataset.section; if (e.isIntersecting && !seen[id]){ seen[id] = 1; track('section_view', { section_id: id }); } }); }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('[data-section]').forEach(function(s){ so.observe(s); });
+  }
+  var marks = [25,50,75,100], hit = {};
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? Math.round((h.scrollTop || document.body.scrollTop) / max * 100) : 100;
+    marks.forEach(function(m){ if (pct >= m && !hit[m]){ hit[m] = 1; track('scroll_depth', { percent: m }); } });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
