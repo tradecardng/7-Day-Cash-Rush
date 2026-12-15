@@ -70,6 +70,15 @@ p.lead{color:var(--body)}
 .count .t b{display:block;font-size:22px;font-weight:900;line-height:1.1}
 .count .t span{font-size:10.5px;font-weight:700;color:#667;text-transform:uppercase;letter-spacing:.05em}
 .count .ended{font-size:16px;font-weight:800;margin-top:6px}
+.endbox{margin-top:8px}
+.endbox .when{font-size:22px;font-weight:900;color:#fff;line-height:1.25}
+.endbox .pay{font-size:14px;color:#cdd8f5;margin-top:6px}
+[data-state="ended"] .count{background:rgba(229,56,59,.16);border-color:#E5383B}
+[data-state="ended"] .count .lab{color:#ffb3b5}
+[data-state="ended"] .hero .tag{background:#5b6680}
+.endnote{background:#FFF1F1;border:2.5px solid #E5383B;border-radius:14px;padding:12px 14px;font-size:14px;color:#7a1a1c;margin-bottom:18px}
+.endnote b{color:#B3132B}
+[data-state="ended"] .ladder{opacity:.75}
 .dates{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .dates span{font-size:12.5px;font-weight:700;background:rgba(255,255,255,.1);border-radius:999px;padding:5px 10px}
 
@@ -151,14 +160,14 @@ footer{text-align:center;font-size:12px;color:#8592ad;padding:18px 0 44px}
     <circle cx="30" cy="44" r="3.4" fill="#E5383B"/><circle cx="45" cy="52" r="3.4" fill="#FFC94A"/><circle cx="26" cy="70" r="3.4" fill="#CCFF00"/><circle cx="48" cy="74" r="3.4" fill="#E5383B"/><circle cx="37" cy="60" r="3" fill="#5AB0FF"/>
   </svg>
   <div class="wrap">
-    <span class="tag">❄ Christmas Cash Rush</span>
-    <h1>Trade gift cards this week and earn up to <span class="big">₦100,000</span> cash on top</h1>
-    <p class="sub">The more you trade from 16 to 22 Dec, the bigger your cash bonus. No sign-up needed.</p>
+    <span class="tag" id="heroTag">❄ Christmas Cash Rush</span>
+    <h1 id="heroH1">Trade gift cards this week and earn up to <span class="big">₦100,000</span> cash on top</h1>
+    <p class="sub" id="heroSub">The more you trade from 16 to 22 Dec, the bigger your cash bonus. No sign-up needed.</p>
     <div class="count" id="count" aria-live="polite">
       <div class="lab" id="countLab">Ends in</div>
       <div class="t" id="countT"><div><b id="cd">0</b><span>days</span></div><div><b id="ch">0</b><span>hrs</span></div><div><b id="cm">0</b><span>mins</span></div><div><b id="cs">0</b><span>secs</span></div></div>
     </div>
-    <div class="dates"><span>Wed 16 Dec 00:00</span><span>→</span><span>Tue 22 Dec 23:59 WAT</span></div>
+    <div class="dates" id="heroDates"><span>Wed 16 Dec 00:00</span><span>→</span><span>Tue 22 Dec 23:59 WAT</span></div>
   </div>
 </header>
 
@@ -166,6 +175,7 @@ footer{text-align:center;font-size:12px;color:#8592ad;padding:18px 0 44px}
 <!-- ================= LEVELS ================= -->
 <section id="levels" data-section="levels">
   <div class="wrap">
+    <div class="endnote" id="endNote" hidden><b>This event has ended.</b> It closed on Tue 22 Dec 2026 at 23:59 WAT. The levels below are shown for reference.</div>
     <span class="kicker">6 cash levels</span>
     <h2>Your weekly total decides your bonus</h2>
     <p class="lead">Add up all your settled trades from 16 to 22 Dec. Reach a level and earn its cash bonus.</p>
@@ -221,8 +231,8 @@ footer{text-align:center;font-size:12px;color:#8592ad;padding:18px 0 44px}
       </ol>
     </div>
     <div class="final">
-      <b>Your Christmas cash is waiting 🎄</b>
-      <p>Every gift card you sell this week moves you closer to the next bonus.</p>
+      <b id="finalT">Your Christmas cash is waiting 🎄</b>
+      <p id="finalP">Every gift card you sell this week moves you closer to the next bonus.</p>
     </div>
     <div class="safe"><span>🔒</span><span>TradeCard staff will never ask for your password, PIN or verification codes.</span></div>
   </div>
@@ -251,13 +261,29 @@ footer{text-align:center;font-size:12px;color:#8592ad;padding:18px 0 44px}
   var START = Date.parse('2026-12-15T23:00:00Z'), END = Date.parse('2026-12-22T22:59:59Z');
   var lab = document.getElementById('countLab'), box = document.getElementById('countT');
   var state = '';
+  // ?preview=ended shows the ended view before 22 Dec (for checking only)
+  var PREVIEW_ENDED = /[?&]preview=ended\b/.test(location.search);
+  function showEnded(){
+    lab.textContent = 'Event ended';
+    box.className = 'endbox';
+    box.innerHTML = '<div class="when">Ended on Tue 22 Dec 2026, 23:59 WAT</div>' +
+      '<div class="pay">Bonuses for qualifying users are credited to TradeCard wallets by Thu 24 Dec 2026.</div>';
+    document.getElementById('heroTag').textContent = '❄ Christmas Cash Rush · Ended';
+    document.getElementById('heroH1').innerHTML = 'Christmas Cash Rush has ended';
+    document.getElementById('heroSub').textContent = 'Thank you for trading with TradeCard this Christmas. The campaign ran from 16 to 22 Dec 2026.';
+    document.getElementById('heroDates').style.display = 'none';
+    document.getElementById('endNote').hidden = false;
+    document.getElementById('finalT').textContent = 'Thank you for trading with us 🎄';
+    document.getElementById('finalP').textContent = 'If you reached a level, your cash bonus will be in your TradeCard wallet by Thu 24 Dec. Merry Christmas!';
+    try{ gtag('set', { campaign_state: 'ended' }); }catch(e){}
+  }
   function tick(){
-    var now = Date.now(), target, st;
+    var now = PREVIEW_ENDED ? END + 1000 : Date.now(), target, st;
     if (now < START){ target = START; st = 'before'; lab.textContent = 'Starts in'; }
     else if (now <= END){ target = END; st = 'live'; lab.textContent = 'Ends in'; }
     else { st = 'ended'; }
     if (st !== state){ state = st; document.documentElement.setAttribute('data-state', st); }
-    if (st === 'ended'){ lab.textContent = 'Campaign ended'; box.innerHTML = '<div class="ended" style="background:none;color:#fff;box-shadow:none;text-align:left">Thanks for trading! Bonuses are credited by Thu 24 Dec.</div>'; return; }
+    if (st === 'ended'){ showEnded(); return; }
     var d = Math.max(0, Math.floor((target - now)/1000));
     document.getElementById('cd').textContent = Math.floor(d/86400);
     document.getElementById('ch').textContent = Math.floor(d%86400/3600);
